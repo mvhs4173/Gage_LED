@@ -10,6 +10,7 @@ import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.Leds;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -50,7 +51,10 @@ public class RobotContainer {
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    m_driverController.b().onTrue(new InstantCommand(() -> m_Leds.setDamageLevel(1), m_Leds))
+                          .onFalse(new InstantCommand(() -> m_Leds.setDamageLevel(0), m_Leds));
+    m_driverController.leftTrigger().onTrue(new InstantCommand(() -> m_Leds.setDamageLevel(2), m_Leds))
+                                    .onFalse(new InstantCommand(() -> m_Leds.setDamageLevel(1), m_Leds));
   }
 
   /**
