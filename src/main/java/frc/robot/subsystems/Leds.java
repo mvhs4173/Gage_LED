@@ -65,7 +65,7 @@ public class Leds extends SubsystemBase {
 
     if (m_damageLevel == 2) {
       LEDPattern steps = LEDPattern.steps(
-        Map.of(0, Color.kRed, 0.5, Color.kGreen)
+        Map.of(0, Color.kRed, 0.5, Color.kGreen, 1, Color.kWhite)
       )
         .blink(Seconds.of(1.0), Seconds.of(0.5))
         .atBrightness(Percent.of(50));
